@@ -4,7 +4,7 @@ description: Audita e melhora o SEO do catálogo de uma loja Denaryx pelo servid
 license: MIT
 metadata:
   author: denaryx
-  version: '0.5.0'
+  version: '0.6.0'
 ---
 
 # SEO do catálogo na Denaryx

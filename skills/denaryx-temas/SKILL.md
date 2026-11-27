@@ -4,7 +4,7 @@ description: Desenvolve temas em Liquid para lojas Denaryx com o CLI denaryx (te
 license: MIT
 metadata:
   author: denaryx
-  version: '0.5.0'
+  version: '0.6.0'
 ---
 
 # Temas em Liquid na Denaryx
@@ -38,6 +38,17 @@ As pastas do mercado: `layout/`, `templates/*.json`, `sections/` (com `{% schema
 - **Medição:** o tema não instala GA4, pixel nem Tag Manager. Eventos próprios saem por `Denaryx.analytics.publish(nome, dados)`. Ver a skill `denaryx-medicao-e-anuncios`.
 - **Cookies:** ponha os scripts do tema depois do `{{ content_for_header }}` e não grave cookie com `Domain`.
 - **Ajustes da plataforma:** as chaves `logo`, `favicon`, `corFundo`, `corTexto`, `corDestaque`, `fonteTitulos` e `fonteTexto` em `config/settings_schema.json` ligam o tema ao checkout e aos e-mails.
+
+## O checkout
+
+O checkout é desenho fixo da plataforma: nenhum código do tema ou da agência roda nele. O que a loja muda são ajustes, no **Painel › Checkout** ou pela API Admin:
+
+- **Aparência:** seguir o tema (as chaves acima) ou cores, fontes, cantos, logo e ícone próprios do checkout, para o tema que usa outras chaves.
+- **Disposição:** duas colunas (o resumo fixo ao lado; no celular, recolhido no topo) ou uma coluna.
+- **Blocos de conteúdo:** a faixa no topo, até 4 selos e um texto abaixo do botão de pagar, e uma mensagem na página do pedido, em texto formatado.
+- **Formulário:** a observação do pedido, o aceite dos termos e até 5 perguntas da loja, que vão com o pedido.
+
+Para ler a configuração, use a ferramenta `get_checkout` (escopo `read_checkout`). Para mudar, a API Admin, com o escopo `write_checkout`: `PUT /checkout/draft` grava o rascunho e `POST /checkout/publish` põe no ar. Ver https://denaryx.com/desenvolvedores/recursos/checkout.
 
 ## Objetos
 
