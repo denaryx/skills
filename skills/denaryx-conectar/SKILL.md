@@ -4,7 +4,7 @@ description: Liga um agente de IA a uma loja da Denaryx pelo servidor MCP (https
 license: MIT
 metadata:
   author: denaryx
-  version: '0.6.0'
+  version: '0.7.0'
 ---
 
 # Conectar um agente à loja Denaryx
@@ -25,6 +25,7 @@ O token vem do painel da loja, e só o dono ou o gerente o criam. Peça ao usuá
 | Ler o catálogo e as páginas, e auditar o SEO                       | `read_content`   |
 | Também mudar títulos, descrições, SEO, endereços e textos de fotos | `write_content`  |
 | Ler as vendas somadas por dia, produto ou categoria, para anúncios | `read_reports`   |
+| Ler as avaliações dos compradores (nota, texto, resposta da loja)  | `read_reviews`   |
 | Reajustar preços em porcentagem (`adjust_prices`)                  | `write_products` |
 
 O `write_content` muda **só os textos**. Ele não mexe em preço, estoque, variantes, fotos, nem exclui nada. Não peça `write_products` para um trabalho de conteúdo.
